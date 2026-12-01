@@ -63,6 +63,16 @@
   .step p{color:var(--muted);font-size:.93rem;line-height:1.6}
   .about{max-width:840px;margin:auto;text-align:center;font-size:1.08rem;line-height:1.85;color:var(--muted)}
   .about strong{color:var(--text)}
+  .trial-box{max-width:760px;margin:auto;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid rgba(245,197,66,.35);border-radius:var(--radius);padding:32px 28px}
+  .trial-box label{display:block;text-align:left;font-weight:700;margin:18px 0 8px}
+  .trial-box select,.trial-box textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--text);padding:14px 16px;font-size:1rem;font-family:inherit}
+  .trial-box textarea{min-height:120px;resize:vertical}
+  .trial-box select option{color:#111}
+  .trial-btn{width:100%;margin-top:22px;border:none;cursor:pointer}
+  .trial-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .trial-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+  .trial-result{display:none;margin-top:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;text-align:left;line-height:1.7;color:var(--text);white-space:normal;word-break:break-word}
+  .trial-result h3{color:var(--gold);margin:14px 0 6px}
   .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
   .reveal.visible{opacity:1;transform:none}
   footer{border-top:1px solid rgba(255,255,255,.08);padding:36px 20px;text-align:center;color:var(--muted);position:relative;z-index:1}
@@ -78,6 +88,7 @@
     <div class="logo">Yug <span>and</span> Dhara Creations</div>
     <nav>
       <a href="#services">Services</a>
+      <a href="#trial">Free Trial</a>
       <a href="#process">Process</a>
       <a href="#work">हमारा काम</a>
       <a href="#about">हमारे बारे में</a>
@@ -102,6 +113,29 @@
     <h2>हमारी <span class="grad">Services</span></h2>
     <p class="sub">Ek hi jagah — automation se lekar advertisement tak. Jo kaam roz repeat hota hai, use hum system bana kar automatic kar dete hain.</p>
     <div class="grid" id="serviceGrid"></div>
+  </section>
+
+  <section id="trial">
+    <h2>एक <span class="grad">Free Trial</span> आज़माइए</h2>
+    <p class="sub">Service chuniye, apni zaroorat likhiye — hamara AI agent yahin, isi page par jawaab dega. Har visitor ke liye ek trial bilkul free hai.</p>
+    <div class="trial-box reveal">
+      <label for="trialService">Service chuniye</label>
+      <select id="trialService">
+        <option value="lead_generation">Lead Generation</option>
+        <option value="advertisement">Advertisement Creation</option>
+        <option value="automation">Automation &amp; AI Workflows</option>
+        <option value="social_media">Social Media Content</option>
+        <option value="animated_video">Animated Video &amp; Mascot</option>
+        <option value="website_blog">Website &amp; Blog</option>
+        <option value="follow_up">Customer Follow-up</option>
+        <option value="research">Research &amp; Report</option>
+      </select>
+      <label for="trialRequest">Apni zaroorat likhiye</label>
+      <textarea id="trialRequest" placeholder="Udaharan: Meri chai ki dukaan ke liye monsoon offer ka ad likho"></textarea>
+      <button class="btn primary trial-btn" id="trialBtn" type="button">Free Trial Chalao</button>
+      <p class="trial-note" id="trialNote">Har visitor ke liye 1 free trial. Jawaab aane mein kuch seconds lag sakte hain.</p>
+      <div class="trial-result" id="trialResult"></div>
+    </div>
   </section>
 
   <section id="process">
@@ -174,6 +208,62 @@
       card.style.transform = 'perspective(700px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-6px)';
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  const WEBHOOK_URL = 'https://yuganddhara.app.n8n.cloud/webhook/ydc-service-agents';
+  const trialBtn = document.getElementById('trialBtn');
+  const trialNote = document.getElementById('trialNote');
+  const trialResult = document.getElementById('trialResult');
+  let visitorId = localStorage.getItem('ydc_visitor_id');
+  if (!visitorId) {
+    visitorId = 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem('ydc_visitor_id', visitorId);
+  }
+  function markTrialUsed() {
+    localStorage.setItem('ydc_trial_used', '1');
+    trialBtn.disabled = true;
+    trialBtn.textContent = 'Free Trial Ho Gaya';
+    trialNote.textContent = 'Aapka ek free trial ho gaya hai. Aur kaam ke liye Yug and Dhara Creations se sampark karein.';
+  }
+  if (localStorage.getItem('ydc_trial_used') === '1') markTrialUsed();
+  function renderOutput(text) {
+    const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc
+      .replace(/^###\s*(.+)$/gm, '<h3>$1</h3>')
+      .replace(/^##\s*(.+)$/gm, '<h3>$1</h3>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+  trialBtn.addEventListener('click', async () => {
+    const service = document.getElementById('trialService').value;
+    const request = document.getElementById('trialRequest').value.trim();
+    if (!request) {
+      trialNote.textContent = 'Pehle apni zaroorat likhiye, phir trial chalaiye.';
+      return;
+    }
+    trialBtn.disabled = true;
+    trialBtn.textContent = 'Agent kaam kar raha hai...';
+    trialResult.style.display = 'block';
+    trialResult.innerHTML = 'Thoda intezaar kijiye, jawaab taiyaar ho raha hai...';
+    try {
+      const body = new URLSearchParams({service: service, request: request, visitorId: visitorId});
+      const res = await fetch(WEBHOOK_URL, {method: 'POST', body: body});
+      const data = await res.json().catch(() => null);
+      const output = (data && data.output) || (Array.isArray(data) && data[0] && data[0].output) || '';
+      if (res.status === 429 && output) {
+        trialResult.innerHTML = renderOutput(output);
+        markTrialUsed();
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!output) throw new Error('Empty output');
+      trialResult.innerHTML = renderOutput(output);
+      markTrialUsed();
+    } catch (e) {
+      trialResult.innerHTML = 'Maaf kijiye, abhi jawaab nahi aa paya. Thodi der baad phir koshish kijiye — aapka free trial abhi bacha hai.';
+      trialBtn.disabled = false;
+      trialBtn.textContent = 'Free Trial Chalao';
+    }
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
