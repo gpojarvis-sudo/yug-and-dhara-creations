@@ -1,25 +1,29 @@
-# Yug and Dhara Creations — Official Website
+# Yug and Dhara Creations — Digital Company
 
-Original animated characters, comedy stories and videos by **Yug and Dhara Creations**.
+**Yug and Dhara Creations** ek Udyam-registered digital company hai — automation, lead generation, advertisement creation aur AI-powered content ke saath businesses ki digital growth sambhalti hai.
 
-## Kirdaar (Characters)
+🌐 Live website: https://gpojarvis-sudo.github.io/yug-and-dhara-creations/
 
-- **Bamburya** — Pulgaon News ka neela jinn anchor
-- **Lotanlal Seth** — Seth & Co. Garage ke malik
-- **Friz** — shararati mendhak mechanic
-- **Panda** — shaant panda mechanic
-- **Buzzo** — gun-gunata machchar
-- **Cockroach** — kaale chashme wala Pulgaon star
+## Services
 
-## Shows
+- **Automation & AI Workflows** — n8n / AI agent workflows, auto reports, reminders
+- **Lead Generation** — lead capture pages, WhatsApp follow-up systems, enquiry tracking
+- **Advertisement Creation** — social media ad creatives, posters, banners, reel ads, Hindi/Hinglish ad copy
+- **Social Media Content** — post/reel calendars, captions, hashtags
+- **Animated Videos & Mascots** — original brand characters, explainer aur promo videos
+- **Website & Blog Management** — business websites, Hindi blog aur SEO content
+- **Customer Follow-up Systems** — WhatsApp templates, reminder campaigns, review collection
+- **Research & Reports** — competitor study, price/trend reports, content research
 
-- **Pulgaon News** — Bamburya ke saath khabron ka dhamaka
-- **Seth & Co. Garage** — comedy discussions on burning issues
-- **Character Universe** — coming soon
+## Hamara Kaam
+
+- **Pulgaon News** — animated news videos ka poora in-house system
+- **Seth & Co. Garage** — original animated comedy series
+- **Hindi Content & Blog** — research, fact-check aur SEO-friendly posts
+- **AI Workflows** — content pipelines aur automation
 
 ## Website
 
-Static website — `index.html` (single file, animations included).
-GitHub Pages par live karne ke liye repository Settings → Pages → Deploy from branch (main) select karein.
+Static website — `index.html` (single file, animations included), GitHub Pages par live.
 
-© Yug and Dhara Creations. Saare kirdaar aur kahaniyan original rachna hain.
+© Yug and Dhara Creations. Digital growth, bina jhanjhat.
